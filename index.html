@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Little Birthday Surprise</title>
+<meta name="theme-color" content="#7A1F2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:wght@600;800&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- 1. OPENING -->
+<section class="sec s-open" id="opening" aria-label="Opening">
+  <div class="floaters" data-chars="♥,♥,♡,✿" data-count="16"></div>
+  <h1>I have something<br>for you!</h1>
+  <p class="sub">A simple gift, just for you.</p>
+  <button class="envelope" id="envelope" type="button" aria-label="Tap to open the envelope">
+    <span class="e-back"></span>
+    <span class="e-letter" aria-hidden="true"><i>♥</i></span>
+    <span class="e-front"></span>
+    <span class="e-flap"></span>
+    <svg class="flower" viewBox="0 0 100 100" aria-hidden="true"><g fill="#F2C9C9"><circle cx="50" cy="22" r="17"/><circle cx="77" cy="42" r="17"/><circle cx="67" cy="74" r="17"/><circle cx="33" cy="74" r="17"/><circle cx="23" cy="42" r="17"/></g><circle cx="50" cy="52" r="11" fill="#E8C98A"/></svg>
+    <svg class="seal" viewBox="0 0 32 29" aria-hidden="true"><path fill="#7A1F2E" stroke="#4f1019" stroke-width="1" d="M16 28C4 18 0 12 0 8a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 4-4 10-16 20z"/><path fill="#fff" opacity=".3" d="M6 6a4 4 0 0 1 5-2c-3 0-4 2-5 4z"/></svg>
+  </button>
+  <p class="hint">Tap the envelope to open</p>
+</section>
+
+<!-- 2. HAPPY BIRTHDAY -->
+<section class="sec s-bday" id="birthday" aria-label="Happy birthday!">
+  <svg class="drip" data-drip="#7A1F2E" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <!-- balon CSS tambahan: ubah angka data-balloons untuk jumlahnya -->
+  <div class="balloons" data-balloons="10" data-bg="cream" aria-hidden="true"></div>
+  <img class="bl bl-l" src="assets/balloons/balloons-left.png" alt="" width="258" height="390">
+  <img class="bl bl-r" src="assets/balloons/balloons-right.png" alt="" width="233" height="359">
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="bday-grid">
+    <div class="sticker" id="sticker">
+      <img id="stickerImg" alt="Childhood photo of the birthday person smiling, wearing a red striped party hat" width="397" height="622">
+      <svg class="hat" id="hat" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 4 94 108Q50 124 6 108Z" fill="#7A1F2E"/><g fill="#E8C98A"><circle cx="50" cy="40" r="5"/><circle cx="38" cy="66" r="5"/><circle cx="62" cy="66" r="5"/><circle cx="26" cy="92" r="5"/><circle cx="50" cy="94" r="5"/><circle cx="74" cy="92" r="5"/></g><circle cx="50" cy="6" r="8" fill="#EBC9C4"/></svg>
+    </div>
+    <div class="bday-text">
+      <h2 class="bday-title">Happy<br>Birthday</h2>
+      <p class="bday-msg" id="bdayMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LITTLE NOTES -->
+<section class="sec s-notes" id="notes" aria-label="Little notes">
+  <svg class="drip" data-drip="#FFF5E9" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="floaters" data-chars="✦,♥,✿" data-count="10"></div>
+  <div class="balloons" data-balloons="8" data-bg="maroon" aria-hidden="true"></div>
+  <h2>Little notes,<br>just for you</h2>
+  <p class="sub">Give it a little shake, or tap them one by one blease.</p>
+  <div class="bottle" id="bottle">
+    <div class="cap"></div><div class="neck"></div>
+    <div class="body"><div class="notes" id="notesBox"></div><span class="shine"></span></div>
+  </div>
+  <button class="btn" id="shakeBtn" type="button">Shake it!</button>
+</section>
+
+<!-- 4. LETTER -->
+<section class="sec s-letter" id="letter" aria-label="A letter for you">
+  <svg class="drip" data-drip="#7A1F2E" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="floaters" id="letterHearts" data-chars="✦,✿,♥,✧" data-count="12"></div>
+  <h2>One Last Thing...</h2>
+  <p class="sub">A little letter, just for you.</p>
+  <div class="envelope small" id="envelope2" aria-hidden="true">
+    <span class="e-back"></span><span class="e-letter"><i>♥</i></span><span class="e-front"></span><span class="e-flap"></span>
+  </div>
+  <button class="btn" id="openLetter" type="button">Open My Letter</button>
+  <div class="letter-wrap" id="letterWrap"><div class="letter-inner">
+    <article class="letter-card" id="letterCard" tabindex="-1"></article>
+  </div></div>
+  <p class="made" id="madeWith"></p>
+</section>
+
+<!-- Note modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="m-card">
+    <div class="m-icon" id="mIcon" aria-hidden="true"></div>
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <div class="m-actions">
+      <button class="btn ghost" id="mClose" type="button">Close</button>
+      <button class="btn" id="mShake" type="button">Shake again!</button>
+    </div>
+  </div>
+</div>
+
+<!-- Music player -->
+<div class="player" id="player" aria-label="Music player">
+  <div class="cover" id="cover" aria-hidden="true">♪</div>
+  <div class="info"><strong id="pTitle"></strong><span id="pArtist"></span></div>
+  <button id="pPlay" type="button" aria-label="Play or pause music">❚❚</button>
+  <button id="pMute" type="button" aria-label="Mute or unmute music">🔊</button>
+  <div class="prog"><span id="pCur">0:00</span><input id="pBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Song progress"></div>
+</div>
+<audio id="audio" preload="auto" loop playsinline></audio>
+
+<nav class="dots" id="dots" aria-label="Progress">
+  <button data-t="opening" aria-label="Opening"></button><button data-t="birthday" aria-label="Birthday"></button><button data-t="notes" aria-label="Little notes"></button><button data-t="letter" aria-label="Letter"></button>
+</nav>
+
+<script src="js/script.js"></script>
+</body>
+</html>
