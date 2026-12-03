@@ -1,10 +1,10 @@
 /* ============ EDIT ME ============ */
 const CONFIG = {
   name: "you",
-  photo: "assets/birthday-sticker.png",
+  photo: "birthday-sticker.png",
   cssOutline: false,  // true = tambah outline putih lewat CSS
   hatOverlay: false,  // true = tambah topi maroon polkadot (fotomu sudah ada topi merah)
-  song: { title: "I DO", artist: "Justin Bieber", src: "assets/music.mp3" },
+  song: { title: "I DO", artist: "Justin Bieber", src: "music.mp3" },
   birthdayMessage: [
     "Dear Fazila,",
     "Happy birthday baby!",
